@@ -139,3 +139,89 @@
 .open-banner p {
     margin: 0;
 }
+
+/* The anatomy figure on the front page: content file plus flyleaf makes a
+   container. The case is the accent and the card the highlight, the same
+   pairing as the icon. Stacks on a narrow screen. */
+.anatomy {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.anatomy-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.anatomy-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+}
+
+.anatomy-part > span {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    max-width: 12rem;
+}
+
+.anatomy-op {
+    font-size: 1.8rem;
+    color: var(--color-text-muted);
+}
+
+.anatomy-doc {
+    width: 40px;
+    height: 50px;
+    color: var(--color-text);
+}
+
+.anatomy code {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.anatomy .anatomy-card {
+    display: block;
+    text-align: left;
+    padding: 0.5rem 0.7rem;
+    border: 2px solid var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 12%, var(--color-surface));
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.anatomy-case {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 72px;
+    border: 3px solid var(--color-accent);
+    border-radius: 8px;
+    color: var(--color-text);
+}
+
+.anatomy-mini-card {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 20px;
+    height: 15px;
+    border: 2px solid var(--color-highlight);
+    background: color-mix(in srgb, var(--color-highlight) 25%, var(--color-surface));
+}
+
+@media (max-width: 640px) {
+    .anatomy-row {
+        flex-direction: column;
+    }
+}

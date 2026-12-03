@@ -38,31 +38,31 @@
 <main>
 
 <aside class="open-banner">
-    <p>Just want to know how to open a <code>.slpc</code> file? <a id="get-slipcase-open" href="https://excelano.com/slipcase/#open" rel="noopener" target="_blank">Get Slipcase Open</a>.</p>
+    <p>Just want to know how to open a <code>.slpc</code> file? <a id="get-slipcase-open" href="https://excelano.com/slipcase-open/#install" rel="noopener" target="_blank">Get Slipcase Open</a>.</p>
 </aside>
 <script>
-// Name the visitor's system in the banner link and point it at that system's
-// instructions. The markup above is the answer without this: a generic link to
-// the section that carries all three. Runs here rather than on DOMContentLoaded
-// so the text is settled before the banner is painted.
+// Name the visitor's system in the banner link. The markup above is the answer
+// without this: a generic link to Slipcase Open's install instructions. A phone
+// gets Slipcase Viewer instead, since Slipcase Open is desktop-only. Runs here
+// rather than on DOMContentLoaded so the text is settled before the banner is
+// painted.
 (function () {
     var link = document.getElementById('get-slipcase-open');
     var ua = navigator.userAgent || '';
     var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
 
-    // No build for either mobile platform, so leave the generic link alone.
     // iPadOS reports itself as MacIntel and is caught by the touch test.
-    if (/iPhone|iPad|iPod|Android/i.test(ua)) return;
-    if (/Mac/i.test(platform) && navigator.maxTouchPoints > 1) return;
+    if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) {
+        link.textContent = 'Slipcase Viewer for iPhone, iPad and Android is coming soon';
+        link.href = 'https://excelano.com/slipcase-viewer/';
+        return;
+    }
 
-    var os = /Win/i.test(platform)              ? ['Windows', 'open-windows']
-           : /Mac/i.test(platform)              ? ['macOS',   'open-macos']
-           : /Linux|X11|CrOS/i.test(platform)   ? ['Linux',   'open-linux']
+    var os = /Win/i.test(platform)            ? 'Windows'
+           : /Mac/i.test(platform)            ? 'macOS'
+           : /Linux|X11|CrOS/i.test(platform) ? 'Linux'
            : null;
-    if (!os) return;
-
-    link.textContent = 'Get Slipcase Open for ' + os[0];
-    link.href = 'https://excelano.com/slipcase/#' + os[1];
+    if (os) link.textContent = 'Get Slipcase Open for ' + os;
 })();
 </script>
 
@@ -84,12 +84,36 @@
         <p>Most files can't carry this kind of information on their own. A few formats let you tuck a little information inside, but only by opening up and altering the file itself, and most formats don't even offer that. File names can hold a hint at best. Notes kept in a separate file next to the original get separated the moment someone copies one and forgets the other. Information stored in a company database works fine until the file leaves that system, at which point nothing ties the two back together.</p>
 
         <p>A <code>.slpc</code> file solves this by keeping the file and its description together in one package, without touching the original file at all.</p>
+
+        <figure class="anatomy">
+            <div class="anatomy-row">
+                <div class="anatomy-part">
+                    <svg class="anatomy-doc" viewBox="0 0 40 50" aria-hidden="true"><path d="M3 2h24l10 10v36H3z" fill="var(--color-surface)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 22h22M9 29h22M9 36h15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".45"/></svg>
+                    <code>report.pdf</code>
+                    <span>your file, unchanged</span>
+                </div>
+                <span class="anatomy-op" aria-hidden="true">+</span>
+                <div class="anatomy-part">
+                    <code class="anatomy-card">slipcase_version = "1.1"<br>author = "Finance"<br>status = "Final"<br><br>[content]<br>file = "report.pdf"</code>
+                    <span>a plain-text flyleaf describing it</span>
+                </div>
+                <span class="anatomy-op" aria-hidden="true">=</span>
+                <div class="anatomy-part">
+                    <div class="anatomy-case" aria-hidden="true">
+                        <svg class="anatomy-doc" viewBox="0 0 40 50"><path d="M3 2h24l10 10v36H3z" fill="var(--color-surface)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+                        <span class="anatomy-mini-card"></span>
+                    </div>
+                    <code>report.pdf.slpc</code>
+                    <span>an ordinary ZIP file; any ZIP tool opens it</span>
+                </div>
+            </div>
+        </figure>
     </section>
 
     <section id="opening">
         <h2>How do I open one?</h2>
 
-        <p>The short answer is <a href="https://excelano.com/slipcase/#open" rel="noopener" target="_blank">Slipcase Open</a>: install it, double-click the container, and the content file opens in whatever application you already use for that kind of file. Edit it there, save, and the edit goes back into the container. Its source and installation instructions are at <a href="https://github.com/excelano/slipcase-open" rel="noopener" target="_blank">excelano/slipcase-open</a>. The other programs that read and write containers are on <a href="/implementations/">the implementations page</a>.</p>
+        <p>The short answer is <a href="https://excelano.com/slipcase-open/" rel="noopener" target="_blank">Slipcase Open</a>: install it, double-click the container, and the content file opens in whatever application you already use for that kind of file. Edit it there, save, and the edit goes back into the container. Its source and installation instructions are at <a href="https://github.com/excelano/slipcase-open" rel="noopener" target="_blank">excelano/slipcase-open</a>. For a phone, <a href="https://excelano.com/slipcase-viewer/" rel="noopener" target="_blank">Slipcase Viewer</a> for iPhone, iPad and Android is coming soon. The other programs that read and write containers are on <a href="/implementations/">the implementations page</a>.</p>
 
         <p>No tool is required, though. A container is a ZIP archive, so any program that opens one of those opens a container: unzipping it gives you the content file and a small text file beside it. On a command line that is <code>unzip report.pdf.slpc</code>, and nothing has to be renamed for it. In a file manager:</p>
 
