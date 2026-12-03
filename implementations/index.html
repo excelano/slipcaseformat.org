@@ -72,16 +72,24 @@ slipcase unpack report.pdf.slpc --dest ./out</code></pre>
         <p>On Debian and Ubuntu it is <code>sudo apt install slipcase</code> from the <a href="https://excelano.com/apt/" rel="noopener" target="_blank">Excelano apt repository</a>; on Windows, <code>winget install Excelano.slipcase-cli</code>; from source anywhere else, macOS included, <code>cargo install slipcase</code>. <a href="https://github.com/excelano/slpc-rust#install" rel="noopener" target="_blank">The repository's README</a> holds the current instructions. MIT licensed.</p>
     </section>
 
+    <section id="dart">
+        <h2>A Dart implementation</h2>
+
+        <p><a href="https://github.com/excelano/slpc-dart" rel="noopener" target="_blank"><strong>slpc-dart</strong></a> is <code>slpc</code> for Dart: it reads and validates containers and does not write them. It is written natively against the specification rather than bound to the Rust implementation, so the two are independent readings of the same text, and it runs wherever Dart and Flutter do. Slipcase Viewer reads containers through it. MIT licensed.</p>
+    </section>
+
     <section id="applications">
         <h2>Applications</h2>
 
-        <p><a href="https://excelano.com/slipcase/" rel="noopener" target="_blank"><strong>Slipcase Desktop</strong></a> opens a container, says whether it is conformant, shows the content file and the flyleaf traveling with it, lets the flyleaf be edited in place, and hands the content file to whatever the operating system already opens that kind of file with. Source and installation are at <a href="https://github.com/excelano/slipcase-desktop" rel="noopener" target="_blank">excelano/slipcase-desktop</a>. It parses no containers itself: every read, every write and every verdict comes from <code>slpc</code>.</p>
+        <p><a href="https://excelano.com/slipcase-desktop/" rel="noopener" target="_blank"><strong>Slipcase Desktop</strong></a> opens a container, says whether it is conformant, shows the content file and the flyleaf traveling with it, lets the flyleaf be edited in place, and hands the content file to whatever the operating system already opens that kind of file with. Source and installation are at <a href="https://github.com/excelano/slipcase-desktop" rel="noopener" target="_blank">excelano/slipcase-desktop</a>. It parses no containers itself: every read, every write and every verdict comes from <code>slpc</code>.</p>
 
-        <p><a href="https://excelano.com/slipcase/#open" rel="noopener" target="_blank"><strong>Slipcase Open</strong></a> takes the other half of the job: double-click a container and the content file opens in whatever application normally handles it, with every save repacked into the container. No flyleaf window and no container browsing. A repack preserves the flyleaf and any members it does not recognize, as <a href="/spec/#3-implementation-requirements">§3</a> requires. Source and installation are at <a href="https://github.com/excelano/slipcase-open" rel="noopener" target="_blank">excelano/slipcase-open</a>. MIT licensed.</p>
+        <p><a href="https://excelano.com/slipcase-open/" rel="noopener" target="_blank"><strong>Slipcase Open</strong></a> takes the other half of the job: double-click a container and the content file opens in whatever application normally handles it, with every save repacked into the container. No flyleaf window and no container browsing. A repack preserves the flyleaf and any members it does not recognize, as <a href="/spec/#3-implementation-requirements">§3</a> requires. Source and installation are at <a href="https://github.com/excelano/slipcase-open" rel="noopener" target="_blank">excelano/slipcase-open</a>. MIT licensed.</p>
 
         <p><a href="https://excelano.com/slipcase-query/" rel="noopener" target="_blank"><strong>Slipcase Query</strong></a> asks a folder of containers a question. Name a folder, write a <a href="#querying">SlipQL</a> query, and the containers that answer come back as rows, one column per flyleaf key. Selecting a row shows the content file and the whole flyleaf beside the table, and a button hands the content file to whatever the operating system opens that kind of file with. It only reads: there is no Save in it, and no path through it that writes a container. Every query is a fresh scan, so there is no index to go stale. Source and installation are at <a href="https://github.com/excelano/slipcase-query" rel="noopener" target="_blank">excelano/slipcase-query</a>. MIT licensed.</p>
 
         <p><a href="https://excelano.com/slipcase-fileroom/" rel="noopener" target="_blank"><strong>Slipcase Fileroom</strong></a> manages records on the file shares an organization already has. Each record is a container, and its flyleaf carries what records management needs, as the <a href="/profiles/records/">Slipcase Records Profile</a> defines it: the retention series, the dates that start its clock, any hold that stops the clock, and a log of every change made to the record. Fileroom shows which records are due for destruction and why, destroys them through a plan, an approval and a run that starts only once someone types the number of records it will destroy, and writes an archival PDF certificate for every batch into a register whose hash chain can be verified at any later date. The code that reads records, computes eligibility and keeps the register is <a href="https://github.com/excelano/fileroom" rel="noopener" target="_blank">fileroom</a>, MIT licensed, with a command-line tool that verifies a register without the application.</p>
+
+        <p><a href="https://excelano.com/slipcase-viewer/" rel="noopener" target="_blank"><strong>Slipcase Viewer</strong></a>, coming soon for iPhone, iPad and Android, reads a container on a phone: the content file and the flyleaf traveling with it, side by side, and nothing changed. It reads through slpc-dart. Source is at <a href="https://github.com/excelano/slipcase-viewer" rel="noopener" target="_blank">excelano/slipcase-viewer</a>. MIT licensed.</p>
     </section>
 
     <section id="querying">
@@ -116,6 +124,7 @@ slipcase unpack report.pdf.slpc --dest ./out</code></pre>
 
     <footer>
         <p><small>The specification repository at <a href="https://github.com/excelano/slipcase" rel="noopener" target="_blank">github.com/excelano/slipcase</a> is the authority on the format. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a> and, like the specification, is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>.</small></p>
+        <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help putting it to work in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 
 </article>
