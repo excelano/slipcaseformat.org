@@ -41,7 +41,7 @@
 }
 
 /* Dark — system preference */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --color-bg:           #0e1620;
         --color-surface:      #16202c;
@@ -58,18 +58,20 @@
 }
 
 /* Dark — manual override */
-[data-theme="dark"] {
-    --color-bg:           #0e1620;
-    --color-surface:      #16202c;
-    --color-text:         #e3e8ee;
-    --color-text-muted:   #93a1b0;
-    --color-border:       #26313f;
-    --color-accent:          #9dbbe6;
-    --color-accent-hover:    #bcd2f0;
-    --color-highlight:       #d9a45f;
-    --color-highlight-hover: #e8bd82;
-    --color-nav-bg:       #131d2c;
-    --color-nav-text:     #ebebeb;
+@media screen {
+    [data-theme="dark"] {
+        --color-bg:           #0e1620;
+        --color-surface:      #16202c;
+        --color-text:         #e3e8ee;
+        --color-text-muted:   #93a1b0;
+        --color-border:       #26313f;
+        --color-accent:          #9dbbe6;
+        --color-accent-hover:    #bcd2f0;
+        --color-highlight:       #d9a45f;
+        --color-highlight-hover: #e8bd82;
+        --color-nav-bg:       #131d2c;
+        --color-nav-text:     #ebebeb;
+    }
 }
 
 /* ---- Site-specific, kept small on purpose. Axe styles the elements; what
