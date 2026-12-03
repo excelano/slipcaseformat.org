@@ -55,6 +55,7 @@
     if (/iPhone|iPad|iPod|Android/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) {
         link.textContent = 'Slipcase Viewer for iPhone, iPad and Android is coming soon';
         link.href = 'https://excelano.com/slipcase-viewer/';
+        link.insertAdjacentHTML('afterend', '. Until then, <a href="#opening">any ZIP tool opens one</a>');
         return;
     }
 
@@ -212,7 +213,7 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
 
     <footer>
         <p><small>The specification repository at <a href="https://github.com/excelano/slipcase" rel="noopener" target="_blank">github.com/excelano/slipcase</a> is the authority on the format. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a> and, like the specification, is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>.</small></p>
-        <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help putting it to work in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
+        <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 
 </article>
