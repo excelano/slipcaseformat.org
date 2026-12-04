@@ -50,7 +50,7 @@
     <section id="reference">
         <h2>The reference implementation</h2>
 
-        <p><a href="https://github.com/excelano/slpc-rust" rel="noopener" target="_blank"><strong>slpc-rust</strong></a> is a Rust workspace holding two crates: <code>slpc</code>, the library that reads, writes and validates containers, and <code>slipcase</code>, the command-line tool built on it. It is a reference implementation in the strict sense — it exists to show that the specification is implementable, and to be checked against it. Where the two disagree, the specification is right.</p>
+        <p><a href="https://github.com/excelano/slpc-rust" rel="noopener" target="_blank"><strong>slpc-rust</strong></a> is a Rust workspace holding two crates: <code>slpc</code>, the library that reads, writes and validates containers, and <code>slipcase</code>, the command-line tool built on it. It is a reference implementation in the strict sense: it exists to show that the specification is implementable, and to be checked against it. Where the two disagree, the specification is right.</p>
 
 <pre><code># write report.pdf.slpc
 slipcase pack report.pdf --flyleaf owner.toml
@@ -119,7 +119,7 @@ slipcase unpack report.pdf.slpc --dest ./out</code></pre>
     <section id="adding">
         <h2>Adding to this list</h2>
 
-        <p>Open a pull request against <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">this site's repository</a>. What is wanted is a program someone can actually obtain, a note of which version of the specification it implements, and a link to its source or its listing. Completeness is not a bar — a library that only reads containers is worth listing, and the listing should say so.</p>
+        <p>Open a pull request against <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">this site's repository</a>. What is wanted is a program someone can actually obtain, a note of which version of the specification it implements, and a link to its source or its listing. Completeness is not a bar. A library that only reads containers is worth listing, and the listing should say so.</p>
     </section>
 
     <footer>
