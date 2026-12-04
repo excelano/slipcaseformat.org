@@ -11,14 +11,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slipcase Records Profile — Specification</title>
+    <title>Slipcase Records Profile Specification</title>
     <meta name="description" content="The Records Profile makes a Slipcase container a managed record: a thing with an identity, a custodian, a retention schedule, holds that can stop its destruction, a history that cannot be edited without the edit showing, and, at the end, a place in a register that says it was destroyed and how. It also defines the containers a records-management system keeps beside its records: hold matters, aggregations, and disposal batches.">
     <link rel="canonical" href="https://slipcaseformat.org/profiles/records/">
     <link rel="icon" href="/img/slipcase-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Slipcase">
-    <meta property="og:title" content="Slipcase Records Profile — Specification">
+    <meta property="og:title" content="Slipcase Records Profile Specification">
     <meta property="og:description" content="The Records Profile makes a Slipcase container a managed record: a thing with an identity, a custodian, a retention schedule, holds that can stop its destruction, a history that cannot be edited without the edit showing, and, at the end, a place in a register that says it was destroyed and how. It also defines the containers a records-management system keeps beside its records: hold matters, aggregations, and disposal batches.">
     <meta property="og:url" content="https://slipcaseformat.org/profiles/records/">
     <meta property="og:image" content="https://slipcaseformat.org/img/og-card.png">
@@ -47,7 +47,7 @@
 <article>
 
     <header>
-        <h1>Slipcase Records Profile — Specification</h1>
+        <h1>Slipcase Records Profile Specification</h1>
         <p class="lede">A container as a managed record: identity, retention, holds, history, and the register of its destruction.</p>
         <p class="versions">Version 1.0, a draft: it changes without its version number moving until it is declared final.</p>
     </header>
@@ -104,17 +104,17 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Record</strong> — a container of kind <code>record</code>.<br />
-<strong>Records root</strong> — the directory holding a records-management system's central state: its schedule, register, hold matters, and aggregations (§7).<br />
-<strong>Series</strong> — a line of a retention schedule, identified by the organization's code for it, that governs how long a record is kept.<br />
-<strong>Unclassified</strong> — a container carrying no <code>[records]</code> table, or one whose <code>kind</code> is not <code>record</code>, considered as a candidate record. An unclassified container is not a record and nothing in this profile acts on it.</p>
+<p><strong>Record</strong>: a container of kind <code>record</code>.<br />
+<strong>Records root</strong>: the directory holding a records-management system's central state: its schedule, register, hold matters, and aggregations (§7).<br />
+<strong>Series</strong>: a line of a retention schedule, identified by the organization's code for it, that governs how long a record is kept.<br />
+<strong>Unclassified</strong>: a container carrying no <code>[records]</code> table, or one whose <code>kind</code> is not <code>record</code>, considered as a candidate record. An unclassified container is not a record and nothing in this profile acts on it.</p>
 <p>A container that Slipcase calls undetermined is never passed over silently where records are expected: an undetermined container can hide a record (§9).</p>
 <h3 id="11-agents">1.1 Agents</h3>
 <p>An <strong>agent</strong> is a person, or a system acting on a person's authority, in the organization's directory: someone the organization can hold accountable for something done to a record or for the record itself. It is written as a table with two keys, both required:</p>
 <pre class="toml"><code>actor = { email = &quot;rm@example.com&quot;, id = &quot;8f1c2b9e-1d4a-4e5f-9a0b-6c7d8e9f0a1b&quot; }</code></pre>
 <ul>
-<li><strong><code>email</code></strong> — string. The address external systems match on.</li>
-<li><strong><code>id</code></strong> — string, non-empty. A stable identifier from the organization's directory, which survives a change of name or address. Its form is the directory's.</li>
+<li><strong><code>email</code></strong>: string. The address external systems match on.</li>
+<li><strong><code>id</code></strong>: string, non-empty. A stable identifier from the organization's directory, which survives a change of name or address. Its form is the directory's.</li>
 </ul>
 <p>Two agents are the same when their <code>id</code> values are equal. <code>email</code> is for people reading and for systems that have nothing else.</p>
 <h2 id="2-records">2. Records</h2>
@@ -287,9 +287,9 @@ event_type = &quot;Final action&quot;
 disposition = &quot;Temporary&quot;
 schedule_version = &quot;20261005T140211Z-3fa9c2e1b7d0&quot;</code></pre>
 <ul>
-<li><strong><code>code</code></strong> — string, non-empty. The organization's code for the series, as it appears in the schedule (§3). Never a vendor's identifier. Two entries MUST NOT carry the same <code>code</code>.</li>
-<li><strong><code>trigger</code></strong> — date, optional. The date retention is measured from. Absent while the record is awaiting the event that starts its retention; present once that event has been recorded (§2.8, <code>event_applied</code>).</li>
-<li><strong><code>snapshot</code></strong> — table, optional. What the schedule said about the series when the entry was written, for a reader with no schedule to hand. Every key in it is a string, and every key is optional. It is informational: no decision under this profile is taken from a snapshot, and a snapshot that differs from the schedule is reported, never acted on (§8). It is written with its entry, and changes only in an operation that appends a <code>classified</code>, <code>reclassified</code>, or <code>renumbered</code> event for that series (§2.8).</li>
+<li><strong><code>code</code></strong>: string, non-empty. The organization's code for the series, as it appears in the schedule (§3). Never a vendor's identifier. Two entries MUST NOT carry the same <code>code</code>.</li>
+<li><strong><code>trigger</code></strong>: date, optional. The date retention is measured from. Absent while the record is awaiting the event that starts its retention; present once that event has been recorded (§2.8, <code>event_applied</code>).</li>
+<li><strong><code>snapshot</code></strong>: table, optional. What the schedule said about the series when the entry was written, for a reader with no schedule to hand. Every key in it is a string, and every key is optional. It is informational: no decision under this profile is taken from a snapshot, and a snapshot that differs from the schedule is reported, never acted on (§8). It is written with its entry, and changes only in an operation that appends a <code>classified</code>, <code>reclassified</code>, or <code>renumbered</code> event for that series (§2.8).</li>
 </ul>
 <p>Most records have one series. A record MAY have several, and §8 defines what that means for its retention.</p>
 <h3 id="25-holds">2.5 Holds</h3>
@@ -299,9 +299,9 @@ matter = &quot;01927d01-4c2e-7a3b-8d5f-1e2a3b4c5d6e&quot;
 type = &quot;legal&quot;
 applied = 2026-03-12</code></pre>
 <ul>
-<li><strong><code>matter</code></strong> — identifier. The hold matter's <code>id</code>. Two entries MUST NOT carry the same <code>matter</code>.</li>
-<li><strong><code>type</code></strong> — string, <code>legal</code> or <code>extension</code>. Copied from the matter when applied.</li>
-<li><strong><code>applied</code></strong> — date. When the hold was applied to this record.</li>
+<li><strong><code>matter</code></strong>: identifier. The hold matter's <code>id</code>. Two entries MUST NOT carry the same <code>matter</code>.</li>
+<li><strong><code>type</code></strong>: string, <code>legal</code> or <code>extension</code>. Copied from the matter when applied.</li>
+<li><strong><code>applied</code></strong>: date. When the hold was applied to this record.</li>
 </ul>
 <p>A record under any hold MUST NOT be destroyed, and MUST NOT have its content file replaced or a component removed (§2.9). An entry is removed when its matter is released, leaving other entries intact.</p>
 <h3 id="26-relations">2.6 Relations</h3>
@@ -311,9 +311,9 @@ type = &quot;member-of&quot;
 target = &quot;01927a55-2b1c-7e4d-9f6a-3c4d5e6f7a8b&quot;
 title = &quot;Vendor contract C-4471&quot;</code></pre>
 <ul>
-<li><strong><code>type</code></strong> — string, one of the following. Any other value is non-conformant.</li>
-<li><strong><code>target</code></strong> — identifier. The <code>id</code> of the other record or aggregation.</li>
-<li><strong><code>title</code></strong> — string, optional. The target's title when the relation was written, for a reader who cannot reach the target.</li>
+<li><strong><code>type</code></strong>: string, one of the following. Any other value is non-conformant.</li>
+<li><strong><code>target</code></strong>: identifier. The <code>id</code> of the other record or aggregation.</li>
+<li><strong><code>title</code></strong>: string, optional. The target's title when the relation was written, for a reader who cannot reach the target.</li>
 </ul>
 <table>
 <thead>
@@ -356,9 +356,9 @@ mime_type = &quot;application/pdf&quot;
 size = 20311
 sha256 = &quot;a9f2c1d0e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1&quot;</code></pre>
 <ul>
-<li><strong><code>member</code></strong> — string. The member's name, which MUST begin with <code>records/components/</code> and MUST satisfy FRAMEWORK §4. Two entries MUST NOT name the same member.</li>
-<li><strong><code>filename</code></strong> — string, non-empty. The part's original filename, for display and for extraction.</li>
-<li><strong><code>mime_type</code></strong>, <strong><code>size</code></strong>, <strong><code>sha256</code></strong> — as for the content file (§2.2, §2.3), determined when the component was added.</li>
+<li><strong><code>member</code></strong>: string. The member's name, which MUST begin with <code>records/components/</code> and MUST satisfy FRAMEWORK §4. Two entries MUST NOT name the same member.</li>
+<li><strong><code>filename</code></strong>: string, non-empty. The part's original filename, for display and for extraction.</li>
+<li><strong><code>mime_type</code></strong>, <strong><code>size</code></strong>, <strong><code>sha256</code></strong>: as for the content file (§2.2, §2.3), determined when the component was added.</li>
 </ul>
 <p>Every member of the container under <code>records/components/</code> MUST be named by one entry, and every entry MUST name a member the container holds. A container failing either is non-conformant.</p>
 <p>Components are destroyed with their container, and a component is never shared between containers.</p>
@@ -525,9 +525,9 @@ sha256 = &quot;a9f2c1d0e8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1&
 <p>Every entry records where the container was when the entry was written. The same share is reached by a different path from every platform (<code>\\files\legal</code>, <code>Z:\</code>, <code>/Volumes/legal</code>, <code>/mnt/legal</code>), so a path alone does not say whether a container has moved. The location is a table of three keys:</p>
 <pre class="toml"><code>location = { root = &quot;legal&quot;, path = &quot;contracts/C-4471/invoice-2024-0117.pdf.slpc&quot;, raw = &#39;\\files\legal\contracts\C-4471\invoice-2024-0117.pdf.slpc&#39; }</code></pre>
 <ul>
-<li><strong><code>root</code></strong> — string, optional. The name of a share root declared in the records root's settings (§7) under which the container was found. Absent when the container was under no declared root.</li>
-<li><strong><code>path</code></strong> — string. The container's path relative to <code>root</code>, with <code>/</code> separators, NFC-normalized. Present when and only when <code>root</code> is.</li>
-<li><strong><code>raw</code></strong> — string. The path as the operating system reported it, always present.</li>
+<li><strong><code>root</code></strong>: string, optional. The name of a share root declared in the records root's settings (§7) under which the container was found. Absent when the container was under no declared root.</li>
+<li><strong><code>path</code></strong>: string. The container's path relative to <code>root</code>, with <code>/</code> separators, NFC-normalized. Present when and only when <code>root</code> is.</li>
+<li><strong><code>raw</code></strong>: string. The path as the operating system reported it, always present.</li>
 </ul>
 <p>A root is matched against the container's canonical path: on Windows a mapped drive letter resolves to the UNC path it stands for, so a container reached as <code>Z:\contracts\...</code> is under a root declared as <code>\\files\legal</code>.</p>
 <p>Two locations are the same when their <code>root</code> and <code>path</code> are equal, compared exactly and case-sensitively: a rename that changes only case is a move. Two locations of which either lacks <code>root</code> are not comparable, and an implementation MUST NOT record a move between them.</p>
@@ -1258,10 +1258,10 @@ windows = &#39;\\files\legal&#39;
 macos = &quot;/Volumes/legal&quot;
 linux = &quot;/mnt/legal&quot;</code></pre>
 <ul>
-<li><strong><code>organization</code></strong> — string. The organization's name, as it appears on a certificate.</li>
-<li><strong><code>fiscal_year_start_month</code></strong> — integer, 1 to 12. The month the fiscal year begins (§8.2).</li>
-<li><strong><code>roots</code></strong> — a table of <strong>share roots</strong>, each a table keyed by platform (<code>windows</code>, <code>macos</code>, <code>linux</code>) giving the path at which that share is mounted there. A root's name is what event locations record (§2.8.1). A platform with no entry cannot resolve that root, and a container found there has a location with no <code>root</code>.</li>
-<li><strong><code>operator_identity</code></strong> — string, optional. The one value is <code>verified</code>: the organization requires that the person operating any implementation that writes in this root has been verified against an identity provider (§9). Absent, nothing is required.</li>
+<li><strong><code>organization</code></strong>: string. The organization's name, as it appears on a certificate.</li>
+<li><strong><code>fiscal_year_start_month</code></strong>: integer, 1 to 12. The month the fiscal year begins (§8.2).</li>
+<li><strong><code>roots</code></strong>: a table of <strong>share roots</strong>, each a table keyed by platform (<code>windows</code>, <code>macos</code>, <code>linux</code>) giving the path at which that share is mounted there. A root's name is what event locations record (§2.8.1). A platform with no entry cannot resolve that root, and a container found there has a location with no <code>root</code>.</li>
+<li><strong><code>operator_identity</code></strong>: string, optional. The one value is <code>verified</code>: the organization requires that the person operating any implementation that writes in this root has been verified against an identity provider (§9). Absent, nothing is required.</li>
 </ul>
 <p>A root's name is permanent once any event has recorded it: renaming it would orphan every location that names it. A root's mount paths MAY change.</p>
 <h2 id="8-eligibility">8. Eligibility</h2>
@@ -1448,8 +1448,8 @@ linux = &quot;/mnt/legal&quot;</code></pre>
     </section>
 
     <footer>
-        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/88f10e300baded1b14d5485f519dccfafa16db6f/records/SPEC.md" rel="noopener" target="_blank">records/SPEC.md</a> at commit <code>88f10e3</code>, 27 November 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
-        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page — it is generated.</small></p>
+        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/6015b6c7ad258bf75cfd75448b52aaa31bc07537/records/SPEC.md" rel="noopener" target="_blank">records/SPEC.md</a> at commit <code>6015b6c</code>, 4 December 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
+        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page, which is generated.</small></p>
         <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 

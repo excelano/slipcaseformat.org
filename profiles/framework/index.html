@@ -11,14 +11,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slipcase Profiles — Framework</title>
+    <title>Slipcase Profiles Framework</title>
     <meta name="description" content="A profile defines how Slipcase containers are used for one purpose. It gives meaning to keys in the flyleaf and to additional members, and it changes nothing in Slipcase itself. This document states what every profile has in common, so that a profile specification need only state what is particular to it, and so that a flyleaf can carry several profiles without any of them knowing about the others.">
     <link rel="canonical" href="https://slipcaseformat.org/profiles/framework/">
     <link rel="icon" href="/img/slipcase-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Slipcase">
-    <meta property="og:title" content="Slipcase Profiles — Framework">
+    <meta property="og:title" content="Slipcase Profiles Framework">
     <meta property="og:description" content="A profile defines how Slipcase containers are used for one purpose. It gives meaning to keys in the flyleaf and to additional members, and it changes nothing in Slipcase itself. This document states what every profile has in common, so that a profile specification need only state what is particular to it, and so that a flyleaf can carry several profiles without any of them knowing about the others.">
     <meta property="og:url" content="https://slipcaseformat.org/profiles/framework/">
     <meta property="og:image" content="https://slipcaseformat.org/img/og-card.png">
@@ -47,7 +47,7 @@
 <article>
 
     <header>
-        <h1>Slipcase Profiles — Framework</h1>
+        <h1>Slipcase Profiles Framework</h1>
         <p class="lede">What every profile has in common: the table it owns, the directory its members live under, and how it is versioned.</p>
         <p class="versions">Version 1.0, a draft: it changes without its version number moving until it is declared final.</p>
     </header>
@@ -78,12 +78,12 @@
 <p>A profile defines how Slipcase containers are used for one purpose. It gives meaning to keys in the flyleaf and to additional members, and it changes nothing in Slipcase itself. This document states what every profile has in common, so that a profile specification need only state what is particular to it, and so that a flyleaf can carry several profiles without any of them knowing about the others.</p>
 <h2 id="1-terminology">1. Terminology</h2>
 <p>The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, and <strong>MAY</strong> are to be interpreted as described in BCP 14 (<a href="https://www.rfc-editor.org/rfc/rfc2119" target="_blank">RFC 2119</a>, <a href="https://www.rfc-editor.org/rfc/rfc8174" target="_blank">RFC 8174</a>) when, and only when, they appear in capitals.</p>
-<p><strong>Slipcase</strong> — the container specification at <a href="https://github.com/excelano/slipcase" target="_blank">https://github.com/excelano/slipcase</a>, cited as SPEC §n.<br />
-<strong>Profile</strong> — a specification, written against this framework, giving meaning to a container for one purpose.<br />
-<strong>Profile table</strong> — the one top-level table in the flyleaf that a profile owns (§3).<br />
-<strong>Profile prefix</strong> — the one directory under which a profile's additional members live (§4).<br />
-<strong>Kind</strong> — what a container is within a profile, named by the <code>kind</code> key (§5).<br />
-<strong>Implementation of a profile</strong> — a program that reads or writes containers according to that profile.</p>
+<p><strong>Slipcase</strong>: the container specification at <a href="https://github.com/excelano/slipcase" target="_blank">https://github.com/excelano/slipcase</a>, cited as SPEC §n.<br />
+<strong>Profile</strong>: a specification, written against this framework, giving meaning to a container for one purpose.<br />
+<strong>Profile table</strong>: the one top-level table in the flyleaf that a profile owns (§3).<br />
+<strong>Profile prefix</strong>: the one directory under which a profile's additional members live (§4).<br />
+<strong>Kind</strong>: what a container is within a profile, named by the <code>kind</code> key (§5).<br />
+<strong>Implementation of a profile</strong>: a program that reads or writes containers according to that profile.</p>
 <p>A container is conformant to a profile, or not, in the same way that it is conformant to Slipcase or not: the profile's specification states properties that can be checked against the file. This framework states the properties every profile shares.</p>
 <h2 id="2-relationship-to-slipcase">2. Relationship to Slipcase</h2>
 <p>A container conforming to a profile MUST be a conformant Slipcase container. A profile MUST NOT redefine, constrain, or assign meaning to any key or member that Slipcase defines, and MUST NOT state a rule under which a Slipcase-conformant container would need to change to remain Slipcase-conformant.</p>
@@ -97,9 +97,9 @@ profile = &quot;https://slipcaseformat.org/profiles/records&quot;
 profile_version = &quot;1.0&quot;
 kind = &quot;record&quot;</code></pre>
 <ul>
-<li><strong><code>profile</code></strong> — string. A URI that identifies the profile and resolves to its specification. It is the profile's identity: it is the same for every version of the profile, and two tables carrying different <code>profile</code> values belong to different profiles whatever their table names.</li>
-<li><strong><code>profile_version</code></strong> — string. The version of the profile's specification that the table conforms to. §6.</li>
-<li><strong><code>kind</code></strong> — string. What this container is within the profile. §5.</li>
+<li><strong><code>profile</code></strong>: string. A URI that identifies the profile and resolves to its specification. It is the profile's identity: it is the same for every version of the profile, and two tables carrying different <code>profile</code> values belong to different profiles whatever their table names.</li>
+<li><strong><code>profile_version</code></strong>: string. The version of the profile's specification that the table conforms to. §6.</li>
+<li><strong><code>kind</code></strong>: string. What this container is within the profile. §5.</li>
 </ul>
 <p>A table carrying a <code>profile</code> key is a profile table. An implementation MUST identify a profile by the <code>profile</code> value and MUST NOT take a table's name as evidence of which profile it is. A profile's specification fixes its table name (§9), so a table whose name is not the one its <code>profile</code> value's specification fixes is non-conformant to that profile.</p>
 <p>A flyleaf MAY carry any number of profile tables, each for a different profile. They are independent: a profile's specification governs its own table and nothing in any other, and an implementation of one profile MUST NOT read, change, or depend on another profile's table. A container is conformant to each profile it carries separately.</p>
@@ -191,8 +191,8 @@ kind = &quot;record&quot;</code></pre>
     </section>
 
     <footer>
-        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/88f10e300baded1b14d5485f519dccfafa16db6f/FRAMEWORK.md" rel="noopener" target="_blank">FRAMEWORK.md</a> at commit <code>88f10e3</code>, 27 November 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
-        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page — it is generated.</small></p>
+        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/6015b6c7ad258bf75cfd75448b52aaa31bc07537/FRAMEWORK.md" rel="noopener" target="_blank">FRAMEWORK.md</a> at commit <code>6015b6c</code>, 4 December 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
+        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page, which is generated.</small></p>
         <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 

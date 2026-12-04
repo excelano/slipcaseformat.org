@@ -11,14 +11,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slipcase Profiles — Shared Conventions</title>
+    <title>Slipcase Profiles Shared Conventions</title>
     <meta name="description" content="Things that every profile needs and that would otherwise be defined slightly differently by each: how to write an identifier, a hash, a date, and a log that cannot be edited without the edit showing. A profile states which of these it uses (FRAMEWORK §8) and defines none of them itself.">
     <link rel="canonical" href="https://slipcaseformat.org/profiles/conventions/">
     <link rel="icon" href="/img/slipcase-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Slipcase">
-    <meta property="og:title" content="Slipcase Profiles — Shared Conventions">
+    <meta property="og:title" content="Slipcase Profiles Shared Conventions">
     <meta property="og:description" content="Things that every profile needs and that would otherwise be defined slightly differently by each: how to write an identifier, a hash, a date, and a log that cannot be edited without the edit showing. A profile states which of these it uses (FRAMEWORK §8) and defines none of them itself.">
     <meta property="og:url" content="https://slipcaseformat.org/profiles/conventions/">
     <meta property="og:image" content="https://slipcaseformat.org/img/og-card.png">
@@ -47,7 +47,7 @@
 <article>
 
     <header>
-        <h1>Slipcase Profiles — Shared Conventions</h1>
+        <h1>Slipcase Profiles Shared Conventions</h1>
         <p class="lede">How every profile writes an identifier, an agent, a hash, a date, and a log that shows when it has been edited.</p>
         <p class="versions">Version 1.0, a draft: it changes without its version number moving until it is declared final.</p>
     </header>
@@ -107,9 +107,9 @@ type = &quot;hold_applied&quot;</code></pre>
 <p>The example is a real log: the first <code>prev</code> is the hash of the seed <code>01927c3e-8b2a-7d41-9f3c-2a6e5b1c4d7f</code>, and the second is the hash of the first entry's bytes (§4.3), including the blank line that follows it. <code>examples/conventions/events.toml</code> holds it byte for byte.</p>
 <p>Every entry MUST contain:</p>
 <ul>
-<li><strong><code>seq</code></strong> — integer. <code>1</code> for the first entry, and one more than the previous entry's for each entry after it.</li>
-<li><strong><code>at</code></strong> — an instant (§3). Entries need not be in <code>at</code> order: a clock can be wrong, and <code>seq</code> is the order.</li>
-<li><strong><code>prev</code></strong> — a hash (§2). §4.3.</li>
+<li><strong><code>seq</code></strong>: integer. <code>1</code> for the first entry, and one more than the previous entry's for each entry after it.</li>
+<li><strong><code>at</code></strong>: an instant (§3). Entries need not be in <code>at</code> order: a clock can be wrong, and <code>seq</code> is the order.</li>
+<li><strong><code>prev</code></strong>: a hash (§2). §4.3.</li>
 </ul>
 <p>The profile defines every other key an entry carries.</p>
 <h3 id="42-written-form">4.2 Written form</h3>
@@ -141,8 +141,8 @@ type = &quot;hold_applied&quot;</code></pre>
     </section>
 
     <footer>
-        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/88f10e300baded1b14d5485f519dccfafa16db6f/CONVENTIONS.md" rel="noopener" target="_blank">CONVENTIONS.md</a> at commit <code>88f10e3</code>, 27 November 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
-        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page — it is generated.</small></p>
+        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase-profiles/blob/6015b6c7ad258bf75cfd75448b52aaa31bc07537/CONVENTIONS.md" rel="noopener" target="_blank">CONVENTIONS.md</a> at commit <code>6015b6c</code>, 4 December 2026. The repository is the authority on profiles: where this page and it differ, it is right and this page is stale.</p>
+        <p><small>This document is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page, which is generated.</small></p>
         <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 

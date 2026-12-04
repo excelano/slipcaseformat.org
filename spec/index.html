@@ -11,14 +11,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slipcase — Specification</title>
+    <title>Slipcase Specification</title>
     <meta name="description" content="A Slipcase container is a ZIP archive that binds a single content file to a flyleaf describing it, so that the two travel as one file.">
     <link rel="canonical" href="https://slipcaseformat.org/spec/">
     <link rel="icon" href="/img/slipcase-icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Slipcase">
-    <meta property="og:title" content="Slipcase — Specification">
+    <meta property="og:title" content="Slipcase Specification">
     <meta property="og:description" content="A Slipcase container is a ZIP archive that binds a single content file to a flyleaf describing it, so that the two travel as one file.">
     <meta property="og:url" content="https://slipcaseformat.org/spec/">
     <meta property="og:image" content="https://slipcaseformat.org/img/og-card.png">
@@ -47,7 +47,7 @@
 <article>
 
     <header>
-        <h1>Slipcase — Specification</h1>
+        <h1>Slipcase Specification</h1>
         <p class="lede">What a conformant container is, and what a program that handles one must do.</p>
     </header>
 
@@ -72,10 +72,10 @@
 <p>A Slipcase container is a ZIP archive that binds a single content file to a flyleaf describing it, so that the two travel as one file.</p>
 <h2 id="1-terminology">1. Terminology</h2>
 <p>The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, and <strong>MAY</strong> are to be interpreted as described in BCP 14 (<a href="https://www.rfc-editor.org/rfc/rfc2119" target="_blank">RFC 2119</a>, <a href="https://www.rfc-editor.org/rfc/rfc8174" target="_blank">RFC 8174</a>) when, and only when, they appear in capitals.</p>
-<p><strong>Container</strong> — a ZIP archive conforming to §2.<br />
-<strong>Flyleaf</strong> — the archive member named <code>slipcase.flyleaf.toml</code>.<br />
-<strong>Content file</strong> — the archive member named by the <code>content.file</code> key.<br />
-<strong>Implementation</strong> — a program that reads or writes containers.</p>
+<p><strong>Container</strong>: a ZIP archive conforming to §2.<br />
+<strong>Flyleaf</strong>: the archive member named <code>slipcase.flyleaf.toml</code>.<br />
+<strong>Content file</strong>: the archive member named by the <code>content.file</code> key.<br />
+<strong>Implementation</strong>: a program that reads or writes containers.</p>
 <p>Section 2 states properties of a container, each of which can be checked against a file. Section 3 states requirements on implementations. Some of those can be put to an implementation by handing it a container and reading what it reports; the rest govern what it then writes or displays, and can be checked only by watching it work.</p>
 <h2 id="2-the-container">2. The container</h2>
 <h3 id="21-structure">2.1 Structure</h3>
@@ -92,15 +92,15 @@
 <h3 id="22-the-flyleaf">2.2 The flyleaf</h3>
 <p>The flyleaf MUST be a valid <a href="https://toml.io/en/v1.1.0" target="_blank">TOML 1.1.0</a> document, encoded as UTF-8. Where the member is encrypted, this applies to its decrypted bytes.</p>
 <p>The document MAY begin with a byte order mark (U+FEFF). An implementation MUST skip a leading byte order mark before parsing and MUST NOT treat its presence as an error.</p>
-<p>A container whose flyleaf cannot be read at all — because it is encrypted and the key is not held, or for any other reason — is <strong>undetermined</strong>: its conformance cannot be established from the file. This is not the same as non-conformance, and §2.5 continues to forbid rejecting a container on the grounds that a member is encrypted.</p>
+<p>A container whose flyleaf cannot be read at all (because it is encrypted and the key is not held, or for any other reason) is <strong>undetermined</strong>: its conformance cannot be established from the file. This is not the same as non-conformance, and §2.5 continues to forbid rejecting a container on the grounds that a member is encrypted.</p>
 <p>It MUST contain the following two keys, and MAY contain any others:</p>
 <pre class="toml"><code>slipcase_version = &quot;1.1&quot;
 
 [content]
 file = &quot;report.pdf&quot;</code></pre>
 <ul>
-<li><strong><code>slipcase_version</code></strong> — string. The version of this specification that the container conforms to. See §2.4.</li>
-<li><strong><code>content.file</code></strong> — string. The name of the content file, subject to §2.3.</li>
+<li><strong><code>slipcase_version</code></strong>: string. The version of this specification that the container conforms to. See §2.4.</li>
+<li><strong><code>content.file</code></strong>: string. The name of the content file, subject to §2.3.</li>
 </ul>
 <p>Additional keys are permitted at any depth. A container carrying keys not defined here, or not defined by any version of this specification, is conformant. This specification defines no other key and assigns no meaning to any key beyond the two above.</p>
 <p>This specification defines no canonical TOML serialization, because TOML defines none. Two writers producing the same flyleaf will not necessarily produce identical bytes.</p>
@@ -120,7 +120,7 @@ file = &quot;report.pdf&quot;</code></pre>
 <p>The content file MUST be a regular file entry. Directory entries, symbolic links, and every other entry type a ZIP implementation can record are excluded.</p>
 <p>A content file MAY itself be a container. This requires no special handling and has no defined meaning.</p>
 <h3 id="24-the-version-key">2.4 The version key</h3>
-<p><code>slipcase_version</code> names the version of this specification, not the version of the content file and not the revision of this document. Editorial revisions — corrections, clarifications, added examples — do not change it. It changes only when what counts as a conformant container changes.</p>
+<p><code>slipcase_version</code> names the version of this specification, not the version of the content file and not the revision of this document. Editorial revisions, such as corrections, clarifications and added examples, do not change it. It changes only when what counts as a conformant container changes.</p>
 <p>Conformance is relative to a version. This document states whether a container declaring <code>1.1</code> conforms to it and states nothing about one declaring any other value. A container declaring <code>2.0</code>, or a value naming no version at all, is outside this document's conformance question rather than failing it. This specification constrains the value's type and not its shape.</p>
 <p><strong>The value implies no compatibility, at any level.</strong> An implementation written against one version cannot assume it can read a container declaring a higher one, including one differing only in its minor component. The minor component indicates the size of a revision to a reader of this document; it is not a promise to a program.</p>
 <h3 id="25-unconstrained-properties">2.5 Unconstrained properties</h3>
@@ -138,7 +138,7 @@ file = &quot;report.pdf&quot;</code></pre>
 <ul>
 <li>MUST NOT depend on the order of members;</li>
 <li>MUST establish the uniqueness required by §2.1 by enumerating central directory entries, and MUST NOT rely on a name-keyed lookup that resolves duplicate names to a single entry;</li>
-<li>MUST locate the content file by <code>content.file</code> alone — never by position, and never by the naming convention in Appendix B;</li>
+<li>MUST locate the content file by <code>content.file</code> alone, never by position, and never by the naming convention in Appendix B;</li>
 <li>MUST preserve keys in the flyleaf that it does not recognize, and MUST NOT reject a container because of them;</li>
 <li>MUST preserve members that it does not recognize when rewriting a container;</li>
 <li>MUST write only the content file, and the flyleaf if it needs it, when extracting, unless the caller has explicitly asked for other members, by name or all together;</li>
@@ -154,7 +154,7 @@ file = &quot;report.pdf&quot;</code></pre>
 <li>MUST NOT report a container whose <code>slipcase_version</code> it does not recognize as conformant to a version it does recognize;</li>
 <li>MUST NOT report a container as conformant, or as non-conformant, when it cannot read the flyleaf (§2.2).</li>
 </ul>
-<p>The bidirectional requirement is one instance of a general obligation: a name is displayed and never interpreted. Where an implementation renders <code>content.file</code> into a medium that parses what it is handed — markup in a graphical toolkit or a desktop notification, HTML in a generated report — the characters that medium reserves have to be neutralized there as well. That is not stated as a requirement because the medium belongs to the implementation rather than to this specification, and a conformance suite cannot observe it.</p>
+<p>The bidirectional requirement is one instance of a general obligation: a name is displayed and never interpreted. Where an implementation renders <code>content.file</code> into a medium that parses what it is handed (markup in a graphical toolkit or a desktop notification, HTML in a generated report), the characters that medium reserves have to be neutralized there as well. That is not stated as a requirement because the medium belongs to the implementation rather than to this specification, and a conformance suite cannot observe it.</p>
 <p>Several of these are security requirements. The one that is not stated here is in §6, because bounding what a reader spends is something it must do before it knows whether it is holding a container at all.</p>
 <h2 id="4-file-extension-and-media-type">4. File extension and media type</h2>
 <p>The file extension is <code>.slpc</code>. The media type is <a href="https://www.iana.org/assignments/media-types/application/vnd.excelano.slipcase+zip" target="_blank"><code>application/vnd.excelano.slipcase+zip</code></a>, registered in the vendor tree of <a href="https://www.rfc-editor.org/rfc/rfc6838" target="_blank">RFC 6838</a>. It supersedes <code>application/x.slipcase+zip</code>, provisional in the unregistered <code>x.</code> tree, which the registration records as a deprecated alias.</p>
@@ -162,7 +162,7 @@ file = &quot;report.pdf&quot;</code></pre>
 <h2 id="5-out-of-scope-for-this-version">5. Out of scope for this version</h2>
 <p>This version defines no signature or attestation mechanism, no encryption of its own, no aggregation of multiple content files, no checksum or fixity key, and no vocabulary of descriptive metadata keys. It takes no position on whether a container may be modified after it is written.</p>
 <h2 id="6-security-considerations">6. Security considerations</h2>
-<p><strong>Identifying a container is a parse of untrusted input.</strong> A reader cannot know whether a file is a container without decompressing the flyleaf and parsing it as TOML, and it must do that before anything about the file has been established. This is not the position of a general ZIP consumer, which chooses what to extract and may decline. Deflate can return a little over a thousand bytes for every byte it is given, before whatever the TOML parser then spends, and a reader invoked automatically — a scanner, an indexer, a shell extension asked for a preview — is invoked on whatever happens to be in the directory.</p>
+<p><strong>Identifying a container is a parse of untrusted input.</strong> A reader cannot know whether a file is a container without decompressing the flyleaf and parsing it as TOML, and it must do that before anything about the file has been established. This is not the position of a general ZIP consumer, which chooses what to extract and may decline. Deflate can return a little over a thousand bytes for every byte it is given, before whatever the TOML parser then spends, and a reader invoked automatically (a scanner, an indexer, a shell extension asked for a preview) is invoked on whatever happens to be in the directory.</p>
 <p>An implementation MUST bound the decompressed size of the flyleaf, and the depth to which it parses that member, and MUST report a container exceeding either bound as undetermined rather than as non-conformant.</p>
 <p>The size a central directory records for a member is not that bound. Nothing checks it against what the member inflates to, and mainstream ZIP implementations do not enforce it, so a directory entry declaring a hundred bytes may still yield two hundred megabytes. It is worth reading before inflating, because it refuses the ordinary case cheaply, but the bound has to be applied to the bytes as they arrive.</p>
 <p>The bounds themselves are a matter for the implementation. Undetermined is the verdict because §2.2 already gives that answer for a flyleaf that cannot be read.</p>
@@ -191,8 +191,8 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
     </section>
 
     <footer>
-        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase/blob/8cdf47c9dcdf44a0a211b31cb333bd8211617a5e/SPEC.md" rel="noopener" target="_blank">SPEC.md</a> at commit <code>8cdf47c</code>, 3 December 2026. The repository is the authority on the format: where this page and it differ, it is right and this page is stale.</p>
-        <p><small>The specification is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page — it is generated.</small></p>
+        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase/blob/c8d8716bba08535fa9892202237ec11e35586b2b/SPEC.md" rel="noopener" target="_blank">SPEC.md</a> at commit <code>c8d8716</code>, 4 December 2026. The repository is the authority on the format: where this page and it differ, it is right and this page is stale.</p>
+        <p><small>The specification is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page, which is generated.</small></p>
         <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
 

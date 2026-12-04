@@ -32,15 +32,15 @@ TEMPLATE="$SITE/tools/doc-template.html"
 DRAFT='Version 1.0, a draft: it changes without its version number moving until it is declared final.'
 
 DOCS=(
-    "slipcase|-|SPEC.md|spec|Slipcase — Specification|What a conformant container is, and what a program that handles one must do.|"
-    "slipcase|-|DESIGN.md|design|Slipcase — Design Document|Why each rule is the way it is, and what was considered and rejected.|"
-    "slipcase-profiles|main|FRAMEWORK.md|profiles/framework|Slipcase Profiles — Framework|What every profile has in common: the table it owns, the directory its members live under, and how it is versioned.|$DRAFT"
-    "slipcase-profiles|main|CONVENTIONS.md|profiles/conventions|Slipcase Profiles — Shared Conventions|How every profile writes an identifier, an agent, a hash, a date, and a log that shows when it has been edited.|$DRAFT"
-    "slipcase-profiles|main|DESIGN.md|profiles/design|Slipcase Profiles — Design Document|Why each rule of the framework and the conventions is drawn where it is.|$DRAFT"
-    "slipcase-profiles|main|records/SPEC.md|profiles/records|Slipcase Records Profile — Specification|A container as a managed record: identity, retention, holds, history, and the register of its destruction.|$DRAFT"
-    "slipcase-profiles|main|records/DESIGN.md|profiles/records/design|Slipcase Records Profile — Design Document|Why each rule of the Records Profile is the way it is, and what was considered and rejected.|$DRAFT"
-    "slipcase-profiles|main|dublin/SPEC.md|profiles/dublin|Slipcase Dublin Profile — Specification|A description of the resource a container holds, in fifteen elements from title to rights.|$DRAFT"
-    "slipcase-profiles|main|dublin/DESIGN.md|profiles/dublin/design|Slipcase Dublin Profile — Design Document|Why each rule of the Dublin Profile is the way it is.|$DRAFT"
+    "slipcase|-|SPEC.md|spec|Slipcase Specification|What a conformant container is, and what a program that handles one must do.|"
+    "slipcase|-|DESIGN.md|design|Slipcase Design Document|Why each rule is the way it is, and what was considered and rejected.|"
+    "slipcase-profiles|main|FRAMEWORK.md|profiles/framework|Slipcase Profiles Framework|What every profile has in common: the table it owns, the directory its members live under, and how it is versioned.|$DRAFT"
+    "slipcase-profiles|main|CONVENTIONS.md|profiles/conventions|Slipcase Profiles Shared Conventions|How every profile writes an identifier, an agent, a hash, a date, and a log that shows when it has been edited.|$DRAFT"
+    "slipcase-profiles|main|DESIGN.md|profiles/design|Slipcase Profiles Design Document|Why each rule of the framework and the conventions is drawn where it is.|$DRAFT"
+    "slipcase-profiles|main|records/SPEC.md|profiles/records|Slipcase Records Profile Specification|A container as a managed record: identity, retention, holds, history, and the register of its destruction.|$DRAFT"
+    "slipcase-profiles|main|records/DESIGN.md|profiles/records/design|Slipcase Records Profile Design Document|Why each rule of the Records Profile is the way it is, and what was considered and rejected.|$DRAFT"
+    "slipcase-profiles|main|dublin/SPEC.md|profiles/dublin|Slipcase Dublin Profile Specification|A description of the resource a container holds, in fifteen elements from title to rights.|$DRAFT"
+    "slipcase-profiles|main|dublin/DESIGN.md|profiles/dublin/design|Slipcase Dublin Profile Design Document|Why each rule of the Dublin Profile is the way it is.|$DRAFT"
 )
 
 for arg in "$@"; do
