@@ -82,7 +82,7 @@
 
         <p>A <code>.slpc</code> file bundles a document, image, or other file together with a description of what it is — who made it, what it's for, how it should be handled. That description travels with the file automatically: copy the file, email it, move it to another drive, and the description goes along for the ride.</p>
 
-        <p>Most files can't carry this kind of information on their own. A few formats let you tuck a little information inside, but only by opening up and altering the file itself, and most formats don't even offer that. File names can hold a hint at best. Notes kept in a separate file next to the original get separated the moment someone copies one and forgets the other. Information stored in a company database works fine until the file leaves that system, at which point nothing ties the two back together.</p>
+        <p>Most files can't store this kind of information on their own. A few formats let you tuck a little information inside, but only by opening up and altering the file itself, and most formats don't even offer that. File names can hold a hint at best. Notes kept in a separate file next to the original get separated the moment someone copies one and forgets the other. Information stored in a company database works fine until the file leaves that system, at which point nothing ties the two back together.</p>
 
         <p>A <code>.slpc</code> file solves this by keeping the file and its description together in one package, without touching the original file at all.</p>
 
@@ -105,7 +105,7 @@
                         <span class="anatomy-mini-card"></span>
                     </div>
                     <code>report.pdf.slpc</code>
-                    <span>an ordinary ZIP file; any ZIP tool opens it</span>
+                    <span>an ordinary ZIP file that any ZIP tool opens</span>
                 </div>
             </div>
         </figure>
@@ -141,7 +141,7 @@ TOML
 
 zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
 
-        <p>That is a conformant container, and <code>unzip report.pdf.slpc</code> recovers both members. Nothing about the format is reachable only through a library: a shell, an archive manager, or any language's ZIP module is enough to read one or to write one. That is a deliberate property rather than a happy accident, and the reasoning behind it is in the <a href="/design/#2-created-with-ordinary-tools">design document</a>.</p>
+        <p>That is a conformant container, and <code>unzip report.pdf.slpc</code> recovers both members. Nothing about the format is reachable only through a library: a shell, an archive manager, or any language's ZIP module is enough to read one or to write one. That property is deliberate, and the reasoning behind it is in the <a href="/design/#2-created-with-ordinary-tools">design document</a>.</p>
     </section>
 
     <section id="inside">
@@ -154,10 +154,10 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
             <dd>A string naming the version of the specification the container conforms to. It implies no compatibility at any level: an implementation written against one version cannot assume it can read a container declaring a higher one.</dd>
 
             <dt><code>content.file</code></dt>
-            <dd>A string naming the content file. It is a plain filename and never a path — no separators, no <code>.</code> or <code>..</code>, no control characters.</dd>
+            <dd>A string naming the content file. It is a plain filename and never a path: no separators, no <code>.</code> or <code>..</code>, no control characters.</dd>
         </dl>
 
-        <p>Every other key is yours. The specification defines no vocabulary of descriptive metadata and assigns no meaning to any key beyond those two, so a container carrying keys it has never heard of is conformant, and an implementation is required to preserve the ones it does not recognize rather than dropping them.</p>
+        <p>Every other key is yours. The specification defines no vocabulary of descriptive metadata and assigns no meaning to any key beyond those two, so a container with keys it has never heard of is conformant, and an implementation is required to preserve the ones it does not recognize rather than dropping them.</p>
     </section>
 
     <section id="not">
@@ -165,7 +165,7 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
 
         <p>The format defines no signature or attestation mechanism, no encryption of its own, no aggregation of several content files into one container, no checksum or fixity key, and no vocabulary of descriptive metadata keys. A container binds one content file to one description and stops there. The <a href="/design/#5-non-goals">design document</a> records why each of those was left out rather than deferred, which is a different claim and the more useful one to read before proposing that a future version take it on.</p>
 
-        <p>A vocabulary for a purpose lives in a <a href="/profiles/">profile</a> instead: a specification layered on the format that gives one table of the flyleaf a meaning, such as what a records-management tool reads to decide how long a record is kept. The format does not change for it, a container can carry several profiles at once, and a program that knows none of them still preserves them all.</p>
+        <p>A vocabulary for a purpose is defined in a <a href="/profiles/">profile</a> instead: a specification layered on the format that gives one table of the flyleaf a meaning, such as what a records-management tool reads to decide how long a record is kept. The format does not change for it, a container can hold several profiles at once, and a program that knows none of them still preserves them all.</p>
     </section>
 
     <section id="identity">
@@ -208,7 +208,7 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
 
         <p>The specification is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. Anyone can implement it, quote it, fork it, or embed the text, with no obligation to this project and nothing to ask permission for.</p>
 
-        <p>The most useful thing to send back is a question the specification cannot answer. The format is small and its rules are short, which makes it easy to read past a case that neither document decides. Two conforming implementations disagreeing about the same container is the clearest sign of one. Open an issue on <a href="https://github.com/excelano/slipcase/issues" rel="noopener" target="_blank">the specification repository</a>; a case the specification leaves open is a specification bug rather than a matter of opinion.</p>
+        <p>The most useful thing to send back is a question the specification cannot answer. The format is small and its rules are short, which makes it easy to read past a case that neither document decides. Two conforming implementations disagreeing about the same container is the clearest sign of one. Open an issue on <a href="https://github.com/excelano/slipcase/issues" rel="noopener" target="_blank">the specification repository</a>. A case the specification leaves open is a specification bug rather than a matter of opinion.</p>
     </section>
 
     <footer>
