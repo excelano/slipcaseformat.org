@@ -25,7 +25,7 @@ trackers, no CDN.
 ## The generated pages
 
 `spec/index.html` and `design/index.html` are rendered from `SPEC.md` and
-`DESIGN.md` in the specification repository. Do not edit them — edit the
+`DESIGN.md` in the specification repository. Do not edit them. Edit the
 specification, and re-bake:
 
 ```sh
@@ -42,7 +42,7 @@ neither tool and no network.
 
 `tools/build-og-card.sh` regenerates the social card at `img/og-card.png`; it
 needs ImageMagick and `rsvg-convert`. Its output is committed too. Nothing in
-`tools/` is served — the deploy excludes the directory.
+`tools/` is served: the deploy excludes the directory.
 
 ## Working on it
 
@@ -57,7 +57,7 @@ gitignored and is the maintainer's, not a contributor's.
 
 ## Contributing
 
-Pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). A merged
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). A merged
 change goes live when the maintainer deploys, which is a manual step and usually
 quick.
 
