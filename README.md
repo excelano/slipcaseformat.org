@@ -36,7 +36,7 @@ SPEC_SRC=~/repos/slipcase/slipcase tools/bake-docs.sh   # from a local checkout
 ```
 
 It needs `pandoc`, and `curl` unless `SPEC_SRC` names a checkout. Each page is
-stamped with the commit it was rendered from, so a reader can tell what revision
+stamped with the last commit that changed its source, so a reader can tell what revision
 they are looking at. The output is committed, so deploying the site needs
 neither tool and no network.
 

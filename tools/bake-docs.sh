@@ -9,7 +9,8 @@ usage() {
 Usage: bake-docs.sh [--ref=<git-ref>] [--check]
 
 Render the documents this site carries from the repositories that are their
-authority, each page stamped with the repository and commit it came from. The
+authority, each page stamped with its repository and the last commit there that
+changed its document, so a commit elsewhere leaves the page current. The
 output is committed, so a deploy needs neither pandoc nor a network.
 
   --ref=<ref>   the excelano/slipcase ref for /spec/ and /design/ (default main);
@@ -82,20 +83,21 @@ dedicated() {
 declare -A COMMIT_OF DATE_OF
 
 resolve() {
-    local repo="$1" ref="$2" key="$1@$2" src
+    local repo="$1" ref="$2" file="$3" key="$1@$2:$3" src
     [ -n "${COMMIT_OF[$key]:-}" ] && return
     src="$(local_src "$repo")"
     if [ -n "$src" ]; then
         [ -d "$src/.git" ] || { echo "not a git checkout: $src"; exit 1; }
-        COMMIT_OF[$key]="$(git -C "$src" rev-parse "$ref^{commit}")"
+        COMMIT_OF[$key]="$(git -C "$src" log -1 --format=%H "$ref" -- "$file")"
+        [ -n "${COMMIT_OF[$key]}" ] || { echo "No commit touches $file at excelano/$repo@$ref"; exit 1; }
         DATE_OF[$key]="$(TZ=UTC git -C "$src" show -s --format=%cd --date=format-local:'%-d %B %Y' "${COMMIT_OF[$key]}")"
     else
         command -v curl >/dev/null || { echo "curl not found, and no local checkout of $repo"; exit 1; }
-        local api="https://api.github.com/repos/excelano/$repo/commits/$ref" json
+        local api="https://api.github.com/repos/excelano/$repo/commits?sha=$ref&path=$file&per_page=1" json
         json="$(curl -fsSL -H 'Accept: application/vnd.github+json' "$api")"
-        COMMIT_OF[$key]="$(sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' <<< "$json" | head -1)"
-        [ -n "${COMMIT_OF[$key]}" ] || { echo "Could not resolve excelano/$repo@$ref"; exit 1; }
-        DATE_OF[$key]="$(date -d "$(sed -n 's/.*"date": "\([0-9-]*\)T.*/\1/p' <<< "$json" | tail -1)" '+%-d %B %Y')"
+        COMMIT_OF[$key]="$(sed -n 's/^    "sha": "\([0-9a-f]*\)".*/\1/p' <<< "$json" | head -1)"
+        [ -n "${COMMIT_OF[$key]}" ] || { echo "No commit touches $file at excelano/$repo@$ref"; exit 1; }
+        DATE_OF[$key]="$(date -d "$(sed -n '/"committer": {/,/}/s/.*"date": "\([0-9-]*\)T.*/\1/p' <<< "$json" | head -1)" '+%-d %B %Y')"
     fi
 }
 
@@ -112,12 +114,12 @@ fetch() {
 for doc in "${DOCS[@]}"; do
     IFS='|' read -r REPO REF SRC SLUG TITLE LEDE VERSIONS <<< "$doc"
     [ "$REF" = "-" ] && REF="$SLIPCASE_REF"
-    resolve "$REPO" "$REF"
-    COMMIT="${COMMIT_OF[$REPO@$REF]}"
-    COMMITDATE="${DATE_OF[$REPO@$REF]}"
+    resolve "$REPO" "$REF" "$SRC"
+    COMMIT="${COMMIT_OF[$REPO@$REF:$SRC]}"
+    COMMITDATE="${DATE_OF[$REPO@$REF:$SRC]}"
 
     src="$(local_src "$REPO")"
-    if [ -n "$src" ] && [ "$(git -C "$src" rev-parse HEAD)" = "$COMMIT" ] \
+    if [ -n "$src" ] && [ "$(git -C "$src" rev-parse HEAD)" = "$(git -C "$src" rev-parse "$REF^{commit}")" ] \
         && ! git -C "$src" diff --quiet HEAD -- "$SRC"; then
         echo "Note: $SRC is modified in $src; baking ${COMMIT:0:7}, which does not include those edits." >&2
     fi
