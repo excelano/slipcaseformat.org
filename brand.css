@@ -101,6 +101,10 @@
     margin-bottom: 0;
 }
 
+.contents li {
+    break-inside: avoid;
+}
+
 @media (max-width: 600px) {
     .contents ul { columns: 1; }
 }
