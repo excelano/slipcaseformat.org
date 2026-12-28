@@ -86,13 +86,14 @@
 </ul>
 <p>A container MAY contain any number of additional members. They have no defined meaning. A container is not made non-conformant by their presence, whatever their names.</p>
 <p>Member names are taken from the central directory. Where a member's local file header records a different name, the central directory is authoritative.</p>
+<p>The archive's structure is its end of central directory record, its Zip64 records where present, and its central directory, and each MUST be readable whole. A member's own bytes, its local file header and its data, are not structure. Damage confined to the flyleaf member's own bytes leaves the flyleaf unreadable (§2.2). Damage to any other member has no bearing on conformance: a validator need not read that member, and a content file that cannot be extracted is an extraction failure, not a property of the container.</p>
 <p>The archive is located by scanning backwards from the end of the file for the end of central directory record. The offsets that record holds are taken from the start of the file, so a file whose central directory does not lie where they say is not a container. This excludes an archive preceded by other data, such as a self-extracting stub, and a file holding one archive after another. Some ZIP implementations read both by adjusting the recorded offsets against wherever the archive begins; a container needs no such adjustment.</p>
 <p>That record MUST also end the file, its own comment included, and MUST describe a single-disk archive: the count of records on this disk and the count in total are equal, and both disk numbers are zero. Where a Zip64 end of central directory record is present, the two MUST agree about how many entries the directory holds and where it begins. Each of these is a field two readers can be made to read differently, and a file whose member list depends on which reader opened it is not a container whatever else it may be.</p>
 <p>Names are decoded before they are compared: as UTF-8 where general purpose bit 11 is set, and as CP437 otherwise. Comparison is then exact over the decoded sequence of code points. It is case-sensitive, and no Unicode normalization is applied to either side. An implementation MUST apply the same decoding and the same comparison when matching <code>content.file</code> against member names.</p>
 <h3 id="22-the-flyleaf">2.2 The flyleaf</h3>
 <p>The flyleaf MUST be a valid <a href="https://toml.io/en/v1.1.0" target="_blank">TOML 1.1.0</a> document, encoded as UTF-8. Where the member is encrypted, this applies to its decrypted bytes.</p>
 <p>The document MAY begin with a byte order mark (U+FEFF). An implementation MUST skip a leading byte order mark before parsing and MUST NOT treat its presence as an error.</p>
-<p>A container whose flyleaf cannot be read at all (because it is encrypted and the key is not held, or for any other reason) is <strong>undetermined</strong>: its conformance cannot be established from the file. This is not the same as non-conformance, and §2.5 continues to forbid rejecting a container on the grounds that a member is encrypted.</p>
+<p>A container whose flyleaf cannot be read at all (because it is encrypted and the key is not held, or for any other reason) is <strong>undetermined</strong>: its conformance cannot be established from the file. A flyleaf cannot be read where its local file header is invalid or missing, where it is stored uncompressed and its recorded compressed and uncompressed sizes differ, so that which bytes are the flyleaf depends on which size a reader believes, or where its data does not decompress, decompresses to a size other than the one recorded, or does not match its recorded CRC-32. A flyleaf whose bytes are read whole and match their CRC-32 has been read, wherever in the file they lie. This is not the same as non-conformance, and §2.5 continues to forbid rejecting a container on the grounds that a member is encrypted.</p>
 <p>It MUST contain the following two keys, and MAY contain any others:</p>
 <pre class="toml"><code>slipcase_version = &quot;1.1&quot;
 
@@ -117,7 +118,7 @@ file = &quot;report.pdf&quot;</code></pre>
 </ul>
 <p>In short, <code>content.file</code> is a plain filename and never a path.</p>
 <p>Only the names <code>.</code> and <code>..</code> are excluded, not the sequence <code>..</code> wherever it occurs. <code>a..b</code> is a permitted name.</p>
-<p>The content file MUST be a regular file entry. Directory entries, symbolic links, and every other entry type a ZIP implementation can record are excluded.</p>
+<p>The content file MUST be a regular file entry. Directory entries, symbolic links, and every other entry type a ZIP implementation can record are excluded. The entry type is taken from the central directory's external file attributes. Where its version made by names a Unix host and the upper 16 bits hold a nonzero mode, the mode's file type decides it. Otherwise the MS-DOS directory attribute (0x10) marks a directory entry, and an entry without it is a regular file.</p>
 <p>A content file MAY itself be a container. This requires no special handling and has no defined meaning.</p>
 <h3 id="24-the-version-key">2.4 The version key</h3>
 <p><code>slipcase_version</code> names the version of this specification, not the version of the content file and not the revision of this document. Editorial revisions, such as corrections, clarifications and added examples, do not change it. It changes only when what counts as a conformant container changes.</p>
@@ -128,7 +129,7 @@ file = &quot;report.pdf&quot;</code></pre>
 <ul>
 <li>the order of members;</li>
 <li>the compression method of any member;</li>
-<li>timestamps, external attributes, or extra fields;</li>
+<li>timestamps, external attributes except as they make the content file other than a regular file entry (§2.3), or extra fields;</li>
 <li>encryption of either member, by ZIP's own mechanisms or otherwise;</li>
 <li>the presence of additional members of any name, including <code>__MACOSX/</code>, <code>.DS_Store</code>, and <code>desktop.ini</code>, subject to the uniqueness required by §2.1;</li>
 <li>the use of Zip64.</li>
@@ -191,7 +192,7 @@ zip report.pdf.slpc slipcase.flyleaf.toml report.pdf</code></pre>
     </section>
 
     <footer>
-        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase/blob/c8d8716bba08535fa9892202237ec11e35586b2b/SPEC.md" rel="noopener" target="_blank">SPEC.md</a> at commit <code>c8d8716</code>, 4 December 2026. The repository is the authority on the format: where this page and it differ, it is right and this page is stale.</p>
+        <p class="provenance">Rendered from <a href="https://github.com/excelano/slipcase/blob/d4c41e489348eb5128cca37013334d10a4460b14/SPEC.md" rel="noopener" target="_blank">SPEC.md</a> at commit <code>d4c41e4</code>, 10 December 2026. The repository is the authority on the format: where this page and it differ, it is right and this page is stale.</p>
         <p><small>The specification is dedicated to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener" target="_blank">CC0 1.0</a>. This site is <a href="https://github.com/excelano/slipcaseformat.org" rel="noopener" target="_blank">open to pull requests</a>, though not this page, which is generated.</small></p>
         <p><small>Slipcase is maintained by David M. Anderson at Excelano. For help adopting it in your organization, see <a href="https://excelano.com/slipcase/" rel="noopener" target="_blank">excelano.com/slipcase</a>.</small></p>
     </footer>
