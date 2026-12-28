@@ -164,6 +164,7 @@ for doc in "${DOCS[@]}"; do
         -V "commit=$COMMIT" \
         -V "shortcommit=${COMMIT:0:7}" \
         -V "commitdate=$COMMITDATE" \
+        | sed '/ id="toc-/s/ (SPEC §[0-9.]*)<\/a>/<\/a>/' \
         > "$WORK/page.html"
 
     if [ "$CHECK" = 1 ]; then
